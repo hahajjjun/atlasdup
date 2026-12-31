@@ -42,11 +42,7 @@ atlasdup atlas.h5ad --inspect
 Then scan it:
 
 ```bash
-<<<<<<< HEAD
 # raw counts in X, sample and study are columns of obs
-=======
-# raw counts in X; sample and study are columns of obs
->>>>>>> 5869dd1ac54282b7dc0ce7aea3062af2c251c3a9
 atlasdup atlas.h5ad --sample sample --study study --label cell_type -o out
 
 # X is normalised and the raw counts are elsewhere (common in public files)
@@ -71,11 +67,7 @@ keep = ~result.cells["extra_copy"]  # keeps the first of each group of identical
 
 | Input | What to give |
 |---|---|
-<<<<<<< HEAD
 | counts | raw counts, before normalisation and with all genes if possible. CSR is read in blocks, CSC and dense matrices are read into memory |
-=======
-| counts | raw counts, before normalisation and with all genes if possible. CSR is read in blocks; CSC and dense matrices are read into memory |
->>>>>>> 5869dd1ac54282b7dc0ce7aea3062af2c251c3a9
 | `--sample` | the smallest unit that was sequenced separately (library), not the patient |
 | `--study` | the source: accession number, paper or dataset. Without it, all cells count as one study |
 | cell names or `--barcode` | the original 10x barcode, needed for the barcode checks |
@@ -92,15 +84,9 @@ barcode, no sample name or no raw counts. `studies.tsv` gives these shares per s
 
 All thresholds are options (`atlasdup --help`). The two that depend on the data:
 
-<<<<<<< HEAD
 - `--whitelist-size`: number of possible barcodes, 737,280 for 10x v2 (default). Newer 10x chemistry has several million.
   The default is then the cautious choice, because it expects more overlap by chance.
 - `--min-genes`: 200 by default. Targeted panels need a lower value. Check then that unrelated samples are not flagged.
-=======
-- `--whitelist-size`: number of possible barcodes, 737,280 for 10x v2 (default). Newer 10x chemistry has several million;
-  the default is then the cautious choice, because it expects more overlap by chance.
-- `--min-genes`: 200 by default. Targeted panels need a lower value; check then that unrelated samples are not flagged.
->>>>>>> 5869dd1ac54282b7dc0ce7aea3062af2c251c3a9
 
 `--fail-on-flag` exits with status 2 when a study is flagged, for use in a pipeline.
 
